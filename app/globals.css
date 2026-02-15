@@ -1,26 +1,118 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+/* ==========================================================================
+   VBRO Admin Panel — Design System Tokens
+   ========================================================================== */
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+:root {
+  /* Surfaces */
+  --vbro-bg: #fafafa;
+  --vbro-bg-elevated: #ffffff;
+  --vbro-bg-muted: #f4f4f5;
+  --vbro-border: #e4e4e7;
+  --vbro-border-muted: #f4f4f5;
+
+  /* Text */
+  --vbro-fg: #18181b;
+  --vbro-fg-muted: #71717a;
+  --vbro-fg-subtle: #a1a1aa;
+
+  /* Brand / Primary */
+  --vbro-primary: #18181b;
+  --vbro-primary-hover: #27272a;
+  --vbro-primary-muted: #f4f4f5;
+
+  /* Semantic */
+  --vbro-success-bg: #f0fdf4;
+  --vbro-success-fg: #166534;
+  --vbro-error-bg: #fef2f2;
+  --vbro-error-fg: #b91c1c;
+  --vbro-warning-bg: #fffbeb;
+  --vbro-warning-fg: #b45309;
+  --vbro-info-bg: #f0f9ff;
+  --vbro-info-fg: #0369a1;
+
+  /* Radius */
+  --vbro-radius-sm: 0.375rem;
+  --vbro-radius: 0.5rem;
+  --vbro-radius-lg: 0.75rem;
+  --vbro-radius-xl: 1rem;
+
+  /* Shadows */
+  --vbro-shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --vbro-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+  --vbro-shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+
+  /* Motion */
+  --vbro-duration: 150ms;
+  --vbro-ease: cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --vbro-bg: #09090b;
+    --vbro-bg-elevated: #18181b;
+    --vbro-bg-muted: #27272a;
+    --vbro-border: #27272a;
+    --vbro-border-muted: #3f3f46;
+
+    --vbro-fg: #fafafa;
+    --vbro-fg-muted: #a1a1aa;
+    --vbro-fg-subtle: #71717a;
+
+    --vbro-primary: #fafafa;
+    --vbro-primary-hover: #e4e4e7;
+    --vbro-primary-muted: #27272a;
+
+    --vbro-success-bg: rgb(22 101 52 / 0.2);
+    --vbro-success-fg: #86efac;
+    --vbro-error-bg: rgb(185 28 28 / 0.2);
+    --vbro-error-fg: #fca5a5;
+    --vbro-warning-bg: rgb(180 83 9 / 0.2);
+    --vbro-warning-fg: #fcd34d;
+    --vbro-info-bg: rgb(3 105 161 / 0.2);
+    --vbro-info-fg: #7dd3fc;
   }
 }
 
+/* Tailwind theme extension — VBRO tokens as utilities */
+@theme inline {
+  --color-vbro-bg: var(--vbro-bg);
+  --color-vbro-bg-elevated: var(--vbro-bg-elevated);
+  --color-vbro-bg-muted: var(--vbro-bg-muted);
+  --color-vbro-border: var(--vbro-border);
+  --color-vbro-fg: var(--vbro-fg);
+  --color-vbro-fg-muted: var(--vbro-fg-muted);
+  --color-vbro-fg-subtle: var(--vbro-fg-subtle);
+  --color-vbro-primary: var(--vbro-primary);
+  --color-vbro-primary-hover: var(--vbro-primary-hover);
+  --color-vbro-primary-muted: var(--vbro-primary-muted);
+  --color-vbro-success: var(--vbro-success-fg);
+  --color-vbro-success-bg: var(--vbro-success-bg);
+  --color-vbro-error: var(--vbro-error-fg);
+  --color-vbro-error-bg: var(--vbro-error-bg);
+  --color-vbro-warning: var(--vbro-warning-fg);
+  --color-vbro-warning-bg: var(--vbro-warning-bg);
+  --color-vbro-info: var(--vbro-info-fg);
+  --color-vbro-info-bg: var(--vbro-info-bg);
+
+  --radius-vbro-sm: var(--vbro-radius-sm);
+  --radius-vbro: var(--vbro-radius);
+  --radius-vbro-lg: var(--vbro-radius-lg);
+  --radius-vbro-xl: var(--vbro-radius-xl);
+
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+/* Legacy compatibility */
+:root {
+  --background: var(--vbro-bg-elevated);
+  --foreground: var(--vbro-fg);
+}
+
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--vbro-bg);
+  color: var(--vbro-fg);
+  font-family: var(--font-sans), system-ui, sans-serif;
 }
